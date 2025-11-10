@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formula 1 Live Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg" alt="F1 Logo" class="f1-logo" />
+      <h1>Formula 1 Live Analytics Dashboard</h1>
+    </div>
+  </header>
+
+  <!-- LIVE SECTION -->
+  <section class="live-section">
+    <div class="countdown">
+      🏎️ Next Race: <span id="raceName">São Paulo GP</span> — <span id="timer">Loading...</span>
+    </div>
+    <div class="live-feed">
+      <h3>📡 Live Race Feed</h3>
+      <p id="liveText">Initializing race data...</p>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="leaderboard-section">
+    <h2>🏁 Live Leaderboard</h2>
+    <div class="leaderboard" id="leaderboard"></div>
+  </section>
+
+  <!-- DASHBOARD GRID -->
+  <main>
+    <section class="dashboard-grid">
+      <div class="card" onclick="showPopup('driver')">
+        <h3>📊 Driver Performance</h3>
+        <p>Lap times, pit stops and pace</p>
+      </div>
+
+      <div class="card" onclick="showPopup('driverList')">
+        <h3>🧾 Drivers List</h3>
+        <p>All current Formula 1 drivers</p>
+      </div>
+
+      <div class="card" onclick="showPopup('race')">
+        <h3>🏁 Race Results</h3>
+        <p>Standings and fastest laps</p>
+      </div>
+
+      <div class="card" onclick="showPopup('skill')">
+        <h3>🧠 Skill Score</h3>
+        <p>Driver performance index</p>
+      </div>
+
+      <div class="card" onclick="showPopup('team')">
+        <h3>🕹️ Team Comparison</h3>
+        <p>Compare constructors' points</p>
+      </div>
+
+      <div class="card" onclick="showPopup('season')">
+        <h3>📆 Season Tracker</h3>
+        <p>Upcoming and past races</p>
+      </div>
+
+      <div class="card" onclick="showPopup('tyre')">
+        <h3>🛞 Tyre Analysis</h3>
+        <p>Soft vs Medium vs Hard performance</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- POPUP -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">×</span>
+      <div id="popup-body"></div>
+    </div>
+  </div>
+
+  <!-- Chart.js from CDN (used in popups) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
